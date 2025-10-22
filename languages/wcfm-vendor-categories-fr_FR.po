@@ -1,0 +1,106 @@
+# WCFM Vendor Categories Shortcodes French Translation
+# Copyright (C) 2024
+# This file is distributed under the same license as the WCFM Vendor Categories Shortcodes package.
+msgid ""
+msgstr ""
+"Project-Id-Version: WCFM Vendor Categories Shortcodes 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: wcfm-vendor-categories-shortcodes.php:76
+msgid "WCFM Vendor Categories Shortcodes nécessite WooCommerce, WCFM Frontend Manager et WCFM Marketplace pour fonctionner."
+msgstr "WCFM Vendor Categories Shortcodes requires WooCommerce, WCFM Frontend Manager and WCFM Marketplace to work."
+
+#: wcfm-vendor-categories-shortcodes.php:104
+msgid "Aucune catégorie trouvée."
+msgstr "No categories found."
+
+#: wcfm-vendor-categories-shortcodes.php:135
+msgid "Voir tous les vendeurs"
+msgstr "See all vendors"
+
+#: wcfm-vendor-categories-shortcodes.php:138
+msgid "Aucun vendeur dans cette catégorie."
+msgstr "No vendors in this category."
+
+#: wcfm-vendor-categories-shortcodes.php:157
+msgid "Veuillez spécifier une catégorie avec le paramètre \"category\"."
+msgstr "Please specify a category with the \"category\" parameter."
+
+#: wcfm-vendor-categories-shortcodes.php:164
+#, php-format
+msgid "Aucun vendeur trouvé pour la catégorie \"%s\"."
+msgstr "No vendors found for category \"%s\"."
+
+#: wcfm-vendor-categories-shortcodes.php:177
+#, php-format
+msgid "Vendeurs dans la catégorie: %s"
+msgstr "Vendors in category: %s"
+
+#: wcfm-vendor-categories-shortcodes.php:178
+#, php-format
+msgid "%d vendeur"
+msgid_plural "%d vendeurs"
+msgstr[0] "%d vendor"
+msgstr[1] "%d vendors"
+
+#: wcfm-vendor-categories-shortcodes.php:199
+msgid "Visiter la boutique"
+msgstr "Visit store"
+
+#: wcfm-vendor-categories-shortcodes.php:406
+#: wcfm-vendor-categories-shortcodes.php:407
+msgid "WCFM Vendor Categories"
+msgstr "WCFM Vendor Categories"
+
+#: wcfm-vendor-categories-shortcodes.php:421
+msgid "Configuration sauvegardée !"
+msgstr "Configuration saved!"
+
+#: wcfm-vendor-categories-shortcodes.php:431
+msgid "Configuration WCFM Vendor Categories"
+msgstr "WCFM Vendor Categories Configuration"
+
+#: wcfm-vendor-categories-shortcodes.php:436
+msgid "Nom du custom field de catégories"
+msgstr "Categories custom field name"
+
+#: wcfm-vendor-categories-shortcodes.php:452
+msgid "Sélectionnez le custom field multiselect qui contient les catégories des vendeurs."
+msgstr "Select the multiselect custom field that contains vendor categories."
+
+#: wcfm-vendor-categories-shortcodes.php:461
+msgid "Utilisation des shortcodes"
+msgstr "Shortcodes usage"
+
+#: wcfm-vendor-categories-shortcodes.php:463
+msgid "1. Liste toutes les catégories avec leurs vendeurs"
+msgstr "1. List all categories with their vendors"
+
+#: wcfm-vendor-categories-shortcodes.php:467
+msgid "2. Vendeurs d'une catégorie spécifique"
+msgstr "2. Vendors from a specific category"
+
+#: wcfm-vendor-categories-shortcodes.php:473
+msgid "Custom fields détectés"
+msgstr "Detected custom fields"
+
+#: wcfm-vendor-categories-shortcodes.php:477
+msgid "Label"
+msgstr "Label"
+
+#: wcfm-vendor-categories-shortcodes.php:478
+msgid "Nom du champ"
+msgstr "Field name"
+
+#: wcfm-vendor-categories-shortcodes.php:479
+msgid "Type"
+msgstr "Type"

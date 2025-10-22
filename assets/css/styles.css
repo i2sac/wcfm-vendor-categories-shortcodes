@@ -1,0 +1,597 @@
+/* WCFM Vendor Categories Shortcodes Styles */
+
+/* ============================================
+   GRILLE DES CATÉGORIES - Nouveau Design
+   ============================================ */
+
+.wcfm-categories-list {
+    margin: 30px 0;
+    font-family: inherit;
+}
+
+.wcfm-categories-grid {
+    display: grid;
+    gap: 24px;
+    margin-top: 20px;
+    grid-template-columns: repeat(4, 1fr); /* Par défaut 4 colonnes */
+}
+
+/* Colonnes dynamiques basées sur l'attribut data-columns */
+.wcfm-categories-list[data-columns="1"] .wcfm-categories-grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+}
+
+.wcfm-categories-list[data-columns="2"] .wcfm-categories-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+}
+
+.wcfm-categories-list[data-columns="3"] .wcfm-categories-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.wcfm-categories-list[data-columns="4"] .wcfm-categories-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.wcfm-categories-list[data-columns="5"] .wcfm-categories-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+}
+
+.wcfm-categories-list[data-columns="6"] .wcfm-categories-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+}
+
+/* Cards des catégories */
+.wcfm-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 2px solid #e8eaed;
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 160px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.wcfm-category-card:hover {
+    border-color: #2196f3;
+    box-shadow: 0 8px 24px rgba(33, 150, 243, 0.15);
+    transform: translateY(-4px);
+}
+
+.wcfm-category-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.wcfm-category-card:hover .wcfm-category-name {
+    color: #2196f3;
+}
+
+.wcfm-category-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+}
+
+.wcfm-category-card:hover .wcfm-category-count {
+    transform: scale(1.1);
+}
+
+.wcfm-category-icon {
+    font-size: 24px;
+    color: #2196f3;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.wcfm-category-card:hover .wcfm-category-icon {
+    opacity: 1;
+    right: 16px;
+}
+
+/* Responsive pour les catégories */
+@media (max-width: 768px) {
+    /* Réduire les colonnes sur tablette selon le nombre de colonnes d'origine */
+    .wcfm-categories-list[data-columns="5"] .wcfm-categories-grid,
+    .wcfm-categories-list[data-columns="6"] .wcfm-categories-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+    
+    .wcfm-categories-list[data-columns="3"] .wcfm-categories-grid,
+    .wcfm-categories-list[data-columns="4"] .wcfm-categories-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .wcfm-categories-grid {
+        gap: 16px;
+    }
+    
+    .wcfm-category-card {
+        padding: 24px 16px;
+        min-height: 140px;
+    }
+    
+    .wcfm-category-name {
+        font-size: 18px;
+    }
+    
+    .wcfm-category-count {
+        min-width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Sur mobile, toujours 1 colonne */
+    .wcfm-categories-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================
+   CAROUSEL MODE - SWIPER
+   ============================================ */
+
+.wcfm-categories-carousel.swiper {
+    width: 100%;
+    padding: 20px 0 60px 0 !important;
+    position: relative;
+}
+
+.wcfm-categories-carousel .swiper-wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+.wcfm-categories-carousel .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
+.wcfm-categories-carousel .swiper-slide .wcfm-category-card {
+    width: 100%;
+    flex: 1;
+}
+
+/* Navigation buttons */
+.wcfm-categories-carousel .swiper-button-prev,
+.wcfm-categories-carousel .swiper-button-next {
+    color: #667eea !important;
+    background: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.wcfm-categories-carousel .swiper-button-prev:hover,
+.wcfm-categories-carousel .swiper-button-next:hover {
+    background: #667eea;
+    color: white !important;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    transform: scale(1.1);
+}
+
+.wcfm-categories-carousel .swiper-button-prev::after,
+.wcfm-categories-carousel .swiper-button-next::after {
+    font-size: 20px !important;
+    font-weight: bold;
+}
+
+/* Pagination */
+.wcfm-categories-carousel .swiper-pagination {
+    bottom: 20px !important;
+}
+
+.wcfm-categories-carousel .swiper-pagination-bullet {
+    background: #667eea !important;
+    opacity: 0.3;
+    width: 10px;
+    height: 10px;
+    transition: all 0.3s ease;
+}
+
+.wcfm-categories-carousel .swiper-pagination-bullet-active {
+    opacity: 1;
+    width: 30px;
+    border-radius: 5px;
+}
+
+/* Animation des slides actifs */
+.wcfm-categories-carousel .swiper-slide.slide-active .wcfm-category-card {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .wcfm-categories-carousel .swiper-button-prev,
+    .wcfm-categories-carousel .swiper-button-next {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .wcfm-categories-carousel .swiper-button-prev::after,
+    .wcfm-categories-carousel .swiper-button-next::after {
+        font-size: 16px !important;
+    }
+}
+
+/* ============================================
+   ARCHIVE DES BOUTIQUES PAR CATÉGORIE
+   ============================================ */
+
+.wcfm-category-archive {
+    margin: 30px 0;
+}
+
+.wcfm-category-archive__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #f0f2f5;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.wcfm-category-archive__header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.wcfm-category-archive__count {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.wcfm-category-archive__empty {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 18px;
+    color: #666;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* ============================================
+   GRILLE DES BOUTIQUES
+   ============================================ */
+
+.wcfm-vendors-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 24px !important;
+    margin-top: 20px;
+}
+
+/* Cartes boutiques avec bannière en fond */
+.wcfm-vendor-card {
+    background: #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #e8eaed;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    position: relative;
+    min-height: 280px;
+}
+
+/* Overlay pour la bannière */
+.wcfm-vendor-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 1) 60%);
+    z-index: 1;
+}
+
+.wcfm-vendor-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    border-color: #2196f3;
+}
+
+/* Contenu de la carte centré */
+.wcfm-vendor-card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    min-height: 280px;
+}
+
+/* Logo/Avatar du vendeur */
+.wcfm-vendor-avatar {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.wcfm-vendor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.wcfm-vendor-card:hover .wcfm-vendor-avatar img {
+    border-color: #2196f3;
+    transform: scale(1.05);
+}
+
+/* Nom du vendeur */
+.wcfm-vendor-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+    color: #1a1a1a;
+}
+
+.wcfm-vendor-name a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.wcfm-vendor-name a:hover {
+    color: #2196f3;
+}
+
+/* Description du vendeur */
+.wcfm-vendor-description {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    max-width: 90%;
+}
+
+/* Localisation du vendeur */
+.wcfm-vendor-location {
+    font-size: 13px;
+    color: #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.wcfm-vendor-location .dashicons {
+    color: #2196f3;
+    font-size: 16px;
+}
+
+/* Bouton visiter la boutique */
+.wcfm-visit-store-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    text-align: center;
+    margin-top: 12px;
+}
+
+.wcfm-visit-store-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+/* Lien "Voir plus" */
+.wcfm-see-more {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.wcfm-see-more-link {
+    color: #2196f3;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 1px solid #2196f3;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.wcfm-see-more-link:hover {
+    background: #2196f3;
+    color: white;
+}
+
+/* Message "Aucun vendeur" */
+.wcfm-no-vendors {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .wcfm-vendors-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .wcfm-vendors-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+        gap: 16px !important;
+    }
+    
+    .wcfm-category-archive__header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .wcfm-category-archive__header h1 {
+        font-size: 26px;
+    }
+    
+    .wcfm-vendor-card {
+        min-height: 240px;
+    }
+    
+    .wcfm-vendor-card-content {
+        padding: 20px;
+        min-height: 240px;
+    }
+    
+    .wcfm-vendor-avatar {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 12px;
+    }
+    
+    .wcfm-vendor-name {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wcfm-vendors-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .wcfm-vendor-card {
+        min-height: 220px;
+    }
+    
+    .wcfm-vendor-card-content {
+        padding: 16px;
+        min-height: 220px;
+    }
+    
+    .wcfm-vendor-avatar {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 10px;
+    }
+    
+    .wcfm-vendor-name {
+        font-size: 16px;
+    }
+    
+    .wcfm-vendor-description {
+        font-size: 13px;
+    }
+    
+    .wcfm-category-archive__header h1 {
+        font-size: 22px;
+    }
+    
+    .wcfm-visit-store-btn {
+        padding: 10px 24px;
+        font-size: 13px;
+    }
+}
+
+/* Animations d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation appliquée aux cartes */
+.wcfm-vendor-card,
+.wcfm-category-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Personnalisation des couleurs (variables CSS pour faciliter la customisation) */
+:root {
+    --wcfm-primary-color: #2196f3;
+    --wcfm-primary-hover: #1976d2;
+    --wcfm-text-color: #333;
+    --wcfm-text-light: #666;
+    --wcfm-border-color: #e1e5e9;
+    --wcfm-background: #ffffff;
+    --wcfm-background-light: #f8f9fa;
+}
+
+/* Mode sombre (optionnel) */
+@media (prefers-color-scheme: dark) {
+    .wcfm-vendor-card {
+        background: #2c2c2c;
+        border-color: #444;
+        color: #fff;
+    }
+    
+    .wcfm-vendor-name a {
+        color: #fff;
+    }
+    
+    .wcfm-vendor-description {
+        color: #ccc;
+    }
+    
+    .wcfm-no-vendors {
+        background: #333;
+        color: #ccc;
+    }
+}

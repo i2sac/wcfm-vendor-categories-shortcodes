@@ -1,0 +1,362 @@
+/* WCFM Vendor Categories - Styles Admin */
+
+.wcfm-vc-admin-wrap {
+    max-width: 1400px;
+}
+
+.wcfm-vc-admin-wrap h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.wcfm-vc-admin-wrap h1 .dashicons {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+}
+
+/* Navigation par onglets */
+.nav-tab-wrapper {
+    margin-bottom: 24px;
+    border-bottom: 1px solid #ccd0d4;
+}
+
+.nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+}
+
+.nav-tab .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.nav-tab-active {
+    color: #2271b1;
+    border-bottom: 4px solid #2271b1;
+}
+
+/* Contenu des onglets */
+.wcfm-vc-tab-content {
+    background: #fff;
+    padding: 24px;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+/* Sections */
+.wcfm-vc-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.wcfm-vc-section:last-child {
+    border-bottom: none;
+}
+
+.wcfm-vc-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.wcfm-vc-section h2 .dashicons {
+    color: #2271b1;
+}
+
+/* Toggle Switch */
+.wcfm-vc-toggle {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 28px;
+    vertical-align: middle;
+}
+
+.wcfm-vc-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.wcfm-vc-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 28px;
+}
+
+.wcfm-vc-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.wcfm-vc-toggle input:checked + .wcfm-vc-toggle-slider {
+    background-color: #2271b1;
+}
+
+.wcfm-vc-toggle input:checked + .wcfm-vc-toggle-slider:before {
+    transform: translateX(32px);
+}
+
+/* Formulaire */
+.wcfm-vc-form .form-table th {
+    width: 280px;
+    font-weight: 600;
+}
+
+.wcfm-vc-form .description {
+    color: #646970;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Boutons */
+.wcfm-vc-form .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wcfm-vc-form .button .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Shortcodes Grid */
+.wcfm-vc-shortcodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 24px;
+}
+
+.wcfm-vc-shortcode-card {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.wcfm-vc-shortcode-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.wcfm-vc-shortcode-card h2 .dashicons {
+    color: #2271b1;
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+}
+
+.wcfm-vc-shortcode-card h3 {
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    color: #1d2327;
+}
+
+.wcfm-vc-shortcode-card h4 {
+    font-size: 14px;
+    margin-top: 16px;
+    margin-bottom: 10px;
+    color: #1d2327;
+}
+
+.wcfm-vc-shortcode-card .description {
+    color: #646970;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* Exemple de shortcode */
+.shortcode-example {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.shortcode-example code {
+    flex: 1;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    background: transparent;
+    padding: 0;
+    color: #d63638;
+}
+
+.wcfm-copy-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wcfm-copy-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.wcfm-copy-btn.copied {
+    background: #00a32a;
+    color: white;
+    border-color: #00a32a;
+}
+
+/* Tableau des paramètres */
+.wcfm-vc-params-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.wcfm-vc-params-table tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.wcfm-vc-params-table tr:last-child {
+    border-bottom: none;
+}
+
+.wcfm-vc-params-table td {
+    padding: 10px 8px;
+    vertical-align: top;
+}
+
+.wcfm-vc-params-table td:first-child {
+    font-weight: 600;
+    color: #d63638;
+    white-space: nowrap;
+    width: 120px;
+}
+
+.wcfm-vc-params-table td:nth-child(2) {
+    color: #1d2327;
+}
+
+.wcfm-vc-params-table td:nth-child(3) {
+    color: #646970;
+    font-style: italic;
+    width: 100px;
+}
+
+/* Info Box */
+.wcfm-vc-info-box {
+    display: flex;
+    gap: 12px;
+    background: #e7f5fe;
+    border-left: 4px solid #2271b1;
+    padding: 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+}
+
+.wcfm-vc-info-box .dashicons {
+    color: #2271b1;
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.wcfm-vc-info-box strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #1d2327;
+}
+
+.wcfm-vc-info-box ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.wcfm-vc-info-box li {
+    margin-bottom: 4px;
+}
+
+.wcfm-vc-info-box code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Color Picker */
+.wcfm-vc-color-picker {
+    max-width: 100px;
+}
+
+/* Notice désactivé */
+.wcfm-vc-disabled-notice {
+    background: #fcf3cd;
+    border-left: 4px solid #f0b849;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.wcfm-vc-disabled-notice p {
+    margin: 0;
+    color: #000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .wcfm-vc-shortcodes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .wcfm-vc-form .form-table th {
+        width: auto;
+    }
+    
+    .shortcode-example {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .wcfm-copy-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

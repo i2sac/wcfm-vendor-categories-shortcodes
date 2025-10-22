@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exemples d'utilisation - WCFM Vendor Categories Shortcodes</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .example { background: #f9f9f9; padding: 20px; margin: 20px 0; border-left: 4px solid #2196f3; }
+        .code { background: #f4f4f4; padding: 15px; border-radius: 5px; font-family: monospace; }
+        h1, h2 { color: #333; }
+        .note { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>Exemples d'utilisation - WCFM Vendor Categories Shortcodes</h1>
+    
+    <div class="note">
+        <strong>Important :</strong> Avant d'utiliser ces shortcodes, assurez-vous de modifier le nom du custom field dans le fichier principal du plugin (ligne 42).
+    </div>
+    
+    <h2>1. Shortcode Liste de toutes les catégories</h2>
+    
+    <div class="example">
+        <h3>Exemple basique</h3>
+        <div class="code">
+            [wcfm_categories_list]
+        </div>
+        <p>Affiche toutes les catégories avec leurs vendeurs, sans limite.</p>
+    </div>
+    
+    <div class="example">
+        <h3>Avec compteur et limite</h3>
+        <div class="code">
+            [wcfm_categories_list show_count="true" limit="6"]
+        </div>
+        <p>Affiche le nombre de vendeurs par catégorie et limite à 6 vendeurs par catégorie.</p>
+    </div>
+    
+    <div class="example">
+        <h3>Masquer les catégories vides</h3>
+        <div class="code">
+            [wcfm_categories_list show_empty="false" show_count="true"]
+        </div>
+        <p>N'affiche que les catégories qui ont au moins un vendeur.</p>
+    </div>
+    
+    <h2>2. Shortcode Vendeurs par catégorie spécifique</h2>
+    
+    <div class="example">
+        <h3>Exemple basique</h3>
+        <div class="code">
+            [wcfm_vendors_by_category category="Électronique"]
+        </div>
+        <p>Affiche tous les vendeurs de la catégorie "Électronique".</p>
+    </div>
+    
+    <div class="example">
+        <h3>Avec limite et colonnes</h3>
+        <div class="code">
+            [wcfm_vendors_by_category category="Mode" limit="12" columns="4"]
+        </div>
+        <p>Affiche 12 vendeurs maximum de la catégorie "Mode" sur 4 colonnes.</p>
+    </div>
+    
+    <div class="example">
+        <h3>Sans description</h3>
+        <div class="code">
+            [wcfm_vendors_by_category category="Alimentaire" show_description="false" columns="3"]
+        </div>
+        <p>Affiche les vendeurs de la catégorie "Alimentaire" sans leurs descriptions.</p>
+    </div>
+    
+    <h2>3. Exemples d'intégration dans les pages</h2>
+    
+    <div class="example">
+        <h3>Page "Nos Vendeurs"</h3>
+        <div class="code">
+            &lt;h2&gt;Découvrez nos vendeurs par catégorie&lt;/h2&gt;
+            [wcfm_categories_list show_count="true" limit="8" show_empty="false"]
+        </div>
+    </div>
+    
+    <div class="example">
+        <h3>Page catégorie spécifique</h3>
+        <div class="code">
+            &lt;h1&gt;Vendeurs d'Électronique&lt;/h1&gt;
+            &lt;p&gt;Découvrez tous nos vendeurs spécialisés en électronique.&lt;/p&gt;
+            [wcfm_vendors_by_category category="Électronique" columns="3" limit="15"]
+        </div>
+    </div>
+    
+    <div class="example">
+        <h3>Sidebar / Widget</h3>
+        <div class="code">
+            &lt;h3&gt;Vendeurs Mode&lt;/h3&gt;
+            [wcfm_vendors_by_category category="Mode" limit="3" columns="1" show_description="false"]
+        </div>
+    </div>
+    
+    <h2>4. Paramètres disponibles</h2>
+    
+    <h3>Pour [wcfm_categories_list] :</h3>
+    <ul>
+        <li><strong>show_count</strong> : "true" ou "false" - Affiche le nombre de vendeurs</li>
+        <li><strong>limit</strong> : nombre - Limite le nombre de vendeurs par catégorie (-1 = pas de limite)</li>
+        <li><strong>show_empty</strong> : "true" ou "false" - Affiche les catégories sans vendeurs</li>
+    </ul>
+    
+    <h3>Pour [wcfm_vendors_by_category] :</h3>
+    <ul>
+        <li><strong>category</strong> : texte (requis) - Nom exact de la catégorie</li>
+        <li><strong>limit</strong> : nombre - Nombre de vendeurs à afficher (-1 = pas de limite)</li>
+        <li><strong>columns</strong> : 1, 2, 3 ou 4 - Nombre de colonnes</li>
+        <li><strong>show_description</strong> : "true" ou "false" - Affiche la description des vendeurs</li>
+    </ul>
+    
+    <h2>5. Personnalisation CSS</h2>
+    
+    <div class="example">
+        <h3>Modifier les couleurs</h3>
+        <div class="code">
+            /* Dans votre fichier CSS de thème */
+            :root {
+                --wcfm-primary-color: #ff6b6b; /* Rouge personnalisé */
+                --wcfm-primary-hover: #ff5252;
+            }
+            
+            .wcfm-vendor-card {
+                border-radius: 15px; /* Coins plus arrondis */
+            }
+        </div>
+    </div>
+    
+    <div class="note">
+        <strong>Astuce :</strong> Vous pouvez combiner ces shortcodes avec d'autres plugins de pagination ou de filtres pour créer des expériences utilisateur encore plus riches.
+    </div>
+    
+</body>
+</html>
