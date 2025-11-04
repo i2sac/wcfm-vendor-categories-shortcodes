@@ -3,7 +3,7 @@
  * Plugin Name: WCFM Vendor Categories Shortcodes
  * Plugin URI: https://github.com/i2sac/wcfm-vendor-categories-shortcodes
  * Description: Shortcodes pour lister les catégories WCFM et afficher les boutiques filtrées par catégorie via custom field multisélection.
- * Version: 2.1.2
+ * Version: 2.2.0
  * Author: Louis Isaac DIOUF
  * Author URI: https://github.com/i2sac
  * Text Domain: wcfm-vendor-categories
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'WCFM_VENDOR_CATEGORIES_VERSION', '2.1.2' );
+define( 'WCFM_VENDOR_CATEGORIES_VERSION', '2.2.0' );
 define( 'WCFM_VENDOR_CATEGORIES_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'WCFM_VENDOR_CATEGORIES_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -62,6 +62,7 @@ class WCFM_Vendor_Categories_Shortcodes {
 
         add_shortcode( 'wcfm_categories_list', array( $this, 'categories_list_shortcode' ) );
         add_shortcode( 'wcfm_category_stores', array( $this, 'category_stores_shortcode' ) );
+        add_shortcode( 'wcfm_conditional_menu_link', array( $this, 'conditional_menu_link_shortcode' ) );
 
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 
@@ -300,6 +301,33 @@ class WCFM_Vendor_Categories_Shortcodes {
         }
         
         return $categories;
+    }
+
+    public function conditional_menu_link_shortcode( $atts ) {
+        // Récupérer les options configurées
+        $guest_text = get_option( 'wcfm_vc_menu_guest_text', __( 'Devenir vendeur', 'wcfm-vendor-categories' ) );
+        $guest_url = get_option( 'wcfm_vc_menu_guest_url', home_url( '/register/' ) );
+        $vendor_text = get_option( 'wcfm_vc_menu_vendor_text', __( 'Mon tableau de bord', 'wcfm-vendor-categories' ) );
+        $vendor_url = get_option( 'wcfm_vc_menu_vendor_url', home_url( '/my-account/' ) );
+        
+        // Vérifier si l'utilisateur est connecté et est un Store Vendor
+        $is_vendor = false;
+        if ( is_user_logged_in() ) {
+            $current_user = wp_get_current_user();
+            $is_vendor = in_array( 'wcfm_vendor', (array) $current_user->roles, true );
+        }
+        
+        // Déterminer le texte et le lien à afficher
+        $text = $is_vendor ? $vendor_text : $guest_text;
+        $url = $is_vendor ? $vendor_url : $guest_url;
+        
+        // Retourner le lien HTML
+        return sprintf(
+            '<a href="%s" class="wcfm-conditional-menu-link %s">%s</a>',
+            esc_url( $url ),
+            $is_vendor ? 'wcfm-vendor-link' : 'wcfm-guest-link',
+            esc_html( $text )
+        );
     }
 
     public function category_stores_shortcode( $atts ) {
@@ -832,6 +860,10 @@ class WCFM_Vendor_Categories_Shortcodes {
                     <span class="dashicons dashicons-shortcode"></span>
                     <?php esc_html_e( 'Shortcodes', 'wcfm-vendor-categories' ); ?>
                 </a>
+                <a href="?page=wcfm-vendor-categories&tab=menu" class="nav-tab <?php echo $current_tab === 'menu' ? 'nav-tab-active' : ''; ?>">
+                    <span class="dashicons dashicons-menu"></span>
+                    <?php esc_html_e( 'Menu conditionnel', 'wcfm-vendor-categories' ); ?>
+                </a>
                 <a href="?page=wcfm-vendor-categories&tab=styles" class="nav-tab <?php echo $current_tab === 'styles' ? 'nav-tab-active' : ''; ?>">
                     <span class="dashicons dashicons-art"></span>
                     <?php esc_html_e( 'Styles', 'wcfm-vendor-categories' ); ?>
@@ -846,6 +878,9 @@ class WCFM_Vendor_Categories_Shortcodes {
                         break;
                     case 'shortcodes':
                         $this->render_shortcodes_tab();
+                        break;
+                    case 'menu':
+                        $this->render_menu_tab();
                         break;
                     case 'styles':
                         $this->render_styles_tab();
@@ -875,6 +910,20 @@ class WCFM_Vendor_Categories_Shortcodes {
             update_option( 'wcfm_vendor_categories_enabled', '1' );
         } else {
             update_option( 'wcfm_vendor_categories_enabled', '0' );
+        }
+
+        // Sauvegarder les paramètres du menu conditionnel
+        if ( isset( $_POST['menu_guest_text'] ) ) {
+            update_option( 'wcfm_vc_menu_guest_text', sanitize_text_field( $_POST['menu_guest_text'] ) );
+        }
+        if ( isset( $_POST['menu_guest_url'] ) ) {
+            update_option( 'wcfm_vc_menu_guest_url', esc_url_raw( $_POST['menu_guest_url'] ) );
+        }
+        if ( isset( $_POST['menu_vendor_text'] ) ) {
+            update_option( 'wcfm_vc_menu_vendor_text', sanitize_text_field( $_POST['menu_vendor_text'] ) );
+        }
+        if ( isset( $_POST['menu_vendor_url'] ) ) {
+            update_option( 'wcfm_vc_menu_vendor_url', esc_url_raw( $_POST['menu_vendor_url'] ) );
         }
 
         // Sauvegarder les styles
@@ -1100,6 +1149,95 @@ class WCFM_Vendor_Categories_Shortcodes {
                 </div>
             </div>
         </div>
+        <?php
+    }
+
+    private function render_menu_tab() {
+        $guest_text = get_option( 'wcfm_vc_menu_guest_text', __( 'Devenir vendeur', 'wcfm-vendor-categories' ) );
+        $guest_url = get_option( 'wcfm_vc_menu_guest_url', home_url( '/register/' ) );
+        $vendor_text = get_option( 'wcfm_vc_menu_vendor_text', __( 'Mon tableau de bord', 'wcfm-vendor-categories' ) );
+        $vendor_url = get_option( 'wcfm_vc_menu_vendor_url', home_url( '/my-account/' ) );
+        ?>
+        <form method="post" class="wcfm-vc-form">
+            <?php wp_nonce_field( 'wcfm_vendor_categories_save' ); ?>
+            
+            <div class="wcfm-vc-section">
+                <h2><span class="dashicons dashicons-menu"></span> <?php esc_html_e( 'Configuration du lien de menu conditionnel', 'wcfm-vendor-categories' ); ?></h2>
+                <p class="description">
+                    <?php esc_html_e( 'Ce shortcode permet d\'afficher un lien différent dans votre menu selon que l\'utilisateur est connecté en tant que vendeur ou non.', 'wcfm-vendor-categories' ); ?>
+                </p>
+
+                <div class="wcfm-vc-info-box" style="margin: 20px 0;">
+                    <span class="dashicons dashicons-info"></span>
+                    <div>
+                        <strong><?php esc_html_e( 'Comment l\'utiliser ?', 'wcfm-vendor-categories' ); ?></strong>
+                        <ol>
+                            <li><?php esc_html_e( 'Configurez les textes et URLs ci-dessous', 'wcfm-vendor-categories' ); ?></li>
+                            <li><?php esc_html_e( 'Installez le plugin "Shortcode in Menus"', 'wcfm-vendor-categories' ); ?></li>
+                            <li><?php esc_html_e( 'Dans Apparence > Menus, ajoutez un élément "Shortcode"', 'wcfm-vendor-categories' ); ?></li>
+                            <li><?php esc_html_e( 'Copiez-collez le shortcode : ', 'wcfm-vendor-categories' ); ?><code>[wcfm_conditional_menu_link]</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wcfm-vc-section">
+                <h3><?php esc_html_e( 'Pour les visiteurs non connectés', 'wcfm-vendor-categories' ); ?></h3>
+                <table class="form-table">
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'Texte du lien', 'wcfm-vendor-categories' ); ?></th>
+                        <td>
+                            <input type="text" name="menu_guest_text" value="<?php echo esc_attr( $guest_text ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'Devenir vendeur', 'wcfm-vendor-categories' ); ?>" />
+                            <p class="description"><?php esc_html_e( 'Le texte affiché pour les visiteurs non connectés', 'wcfm-vendor-categories' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'URL de destination', 'wcfm-vendor-categories' ); ?></th>
+                        <td>
+                            <input type="url" name="menu_guest_url" value="<?php echo esc_url( $guest_url ); ?>" class="regular-text" placeholder="<?php echo esc_url( home_url( '/register/' ) ); ?>" />
+                            <p class="description"><?php esc_html_e( 'L\'URL vers laquelle rediriger les visiteurs non connectés', 'wcfm-vendor-categories' ); ?></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="wcfm-vc-section">
+                <h3><?php esc_html_e( 'Pour les vendeurs connectés (Store Vendor)', 'wcfm-vendor-categories' ); ?></h3>
+                <table class="form-table">
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'Texte du lien', 'wcfm-vendor-categories' ); ?></th>
+                        <td>
+                            <input type="text" name="menu_vendor_text" value="<?php echo esc_attr( $vendor_text ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'Mon tableau de bord', 'wcfm-vendor-categories' ); ?>" />
+                            <p class="description"><?php esc_html_e( 'Le texte affiché pour les vendeurs connectés', 'wcfm-vendor-categories' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'URL de destination', 'wcfm-vendor-categories' ); ?></th>
+                        <td>
+                            <input type="url" name="menu_vendor_url" value="<?php echo esc_url( $vendor_url ); ?>" class="regular-text" placeholder="<?php echo esc_url( home_url( '/my-account/' ) ); ?>" />
+                            <p class="description"><?php esc_html_e( 'L\'URL vers laquelle rediriger les vendeurs connectés', 'wcfm-vendor-categories' ); ?></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="wcfm-vc-section">
+                <h3><?php esc_html_e( 'Shortcode à utiliser', 'wcfm-vendor-categories' ); ?></h3>
+                <div class="shortcode-example">
+                    <code id="shortcode-menu">[wcfm_conditional_menu_link]</code>
+                    <button class="button button-small wcfm-copy-btn" data-clipboard-target="#shortcode-menu">
+                        <span class="dashicons dashicons-clipboard"></span> <?php esc_html_e( 'Copier', 'wcfm-vendor-categories' ); ?>
+                    </button>
+                </div>
+            </div>
+
+            <p class="submit">
+                <button type="submit" name="wcfm_vc_save_settings" class="button button-primary button-large">
+                    <span class="dashicons dashicons-yes"></span>
+                    <?php esc_html_e( 'Enregistrer les modifications', 'wcfm-vendor-categories' ); ?>
+                </button>
+            </p>
+        </form>
         <?php
     }
 

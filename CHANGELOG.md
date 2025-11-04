@@ -2,6 +2,30 @@
 
 Tous les changements notables de ce projet seront documentés dans ce fichier.
 
+## [2.2.0] - 2025-11-04
+
+### ✨ Nouvelles fonctionnalités
+
+#### Shortcode de menu conditionnel
+- **Nouveau shortcode** : `[wcfm_conditional_menu_link]`
+  - Affiche un lien différent selon le statut de l'utilisateur
+  - Pour les visiteurs non connectés : lien vers l'inscription vendeur
+  - Pour les vendeurs connectés (Store Vendor) : lien vers leur tableau de bord
+  - Compatible avec le plugin "Shortcode in Menus"
+  
+#### Nouvelle section d'administration
+- **Nouvel onglet "Menu conditionnel"** dans la page de configuration du plugin
+- Configuration des textes et URLs pour :
+  - Les visiteurs non connectés (texte par défaut : "Devenir vendeur", URL : `/register/`)
+  - Les vendeurs connectés (texte par défaut : "Mon tableau de bord", URL : `/my-account/`)
+- Interface intuitive avec instructions d'utilisation
+- Détection automatique du rôle `wcfm_vendor`
+
+### 📖 Documentation
+- Instructions complètes dans l'interface d'administration
+- Guide d'utilisation avec le plugin "Shortcode in Menus"
+- Exemples de configuration
+
 ## [2.1.2] - 2024-12-XX
 
 ### 🎨 Refonte de l'affichage des boutiques et corrections multiples
